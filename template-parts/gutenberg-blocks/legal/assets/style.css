@@ -83,7 +83,8 @@
 
     .legal-nav {
         position: sticky;
-        top: 70px;
+        top: var(--header-offset, 70px);
+        transition: top .3s ease;
 
         .legal-nav__box {
             align-self: start;

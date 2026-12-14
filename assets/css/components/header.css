@@ -353,3 +353,37 @@
 		}
 	}
 }
+
+/* Header Behavior "Hide on scroll": body.header-hidden is set by assets/js/header.js */
+.header--smart {
+	transition: translate .3s ease;
+
+	& ~ * .advantages-block-title,
+	& ~ * .advantages-card {
+		transition: top .3s ease;
+	}
+}
+
+body.header-hidden {
+	/* sticky panels under the header move up with it */
+	--header-offset: 12px;
+	--header-shift: var(--header-height, 0px);
+
+	.header--smart {
+		translate: 0 -100%;
+	}
+}
+
+@media (min-width: 783px) {
+	body.admin-bar.header-hidden {
+		--header-offset: 44px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.header--smart,
+	.header--smart ~ * .advantages-block-title,
+	.header--smart ~ * .advantages-card {
+		transition: none;
+	}
+}

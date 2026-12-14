@@ -82,6 +82,10 @@ function theme_scripts()
 
 	//scripts
 	wp_enqueue_script('main-js', get_template_directory_uri() . '/assets/js/main.js', [], filemtime(get_template_directory() . '/assets/js/main.js'), true);
+	// Header "Hide on scroll" — shipped only when the mode is on.
+	if (knot_header_behavior() === 'smart') {
+		wp_enqueue_script('header-js', get_template_directory_uri() . '/assets/js/header.js', [], knot_asset_version('assets/js/header.js'), true);
+	}
 	// ~150 KB — registered always (blocks may depend on the handle), but only
 	// shipped to pages that actually render a slider.
 	wp_register_script('swiper-script', get_template_directory_uri() . '/assets/js/swiper.min.js', [], filemtime(get_template_directory() . '/assets/js/swiper.min.js'), true);

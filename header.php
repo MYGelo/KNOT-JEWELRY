@@ -24,7 +24,7 @@ $logo = get_field( 'header_logo', 'option' );
 <?php wp_body_open(); ?>
 
     <header
-            class="header bg_header"
+            class="header bg_header<?= knot_header_behavior() === 'smart' ? ' header--smart' : '' ?>"
             id="header"
     >
         <div class="container bg_header">
