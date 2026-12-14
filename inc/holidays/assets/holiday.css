@@ -275,7 +275,11 @@ body.overflow .kh-garland { opacity: 0; }
    the hanging garland covers it. Give it a stacking context above the garland (4)
    only during the New Year decoration; the transparent bar lets the bulbs show
    through behind the text. */
-body.holiday-new_year .breadcrumbs { position: relative; z-index: 6; }
+body.holiday-new_year .breadcrumbs {
+	/*position: absolute;*/
+	/*z-index: 6;*/
+	margin-top: 86px;
+}
 
 /* twinkle: a dim muted bulb is always there, its saturated copy and the halo light up
    over it (colours, rhythm and delays are set in holiday.js) */
