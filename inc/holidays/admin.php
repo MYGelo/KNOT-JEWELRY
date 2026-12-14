@@ -172,4 +172,3 @@ add_action( 'admin_notices', static function () {
 	}
 } );
 
-<?php /* knot-v2 */ ?>

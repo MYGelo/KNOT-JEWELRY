@@ -451,4 +451,3 @@ function knot_items_save(WP_REST_Request $request) {
     ]);
 }
 
-<?php /* knot-v2 */ ?>

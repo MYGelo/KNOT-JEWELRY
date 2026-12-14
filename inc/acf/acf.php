@@ -9,4 +9,3 @@ require_once 'registration.php';
 
 require_once 'post-fields.php';
 
-<?php /* knot-v2 */ ?>

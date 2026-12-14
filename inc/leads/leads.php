@@ -39,4 +39,3 @@ if ( is_admin() ) {
 	require_once __DIR__ . '/export.php';
 }
 
-<?php /* knot-v2 */ ?>

@@ -121,4 +121,3 @@ add_filter('acf/update_value/key=field_knot_stock_sizes', static function ($valu
     return knot_sanitize_stock_sizes((array) $value) ?: null;
 });
 
-<?php /* knot-v2 */ ?>

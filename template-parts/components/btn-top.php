@@ -29,4 +29,3 @@ if (is_singular('blog')) {
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
 
-<?php /* knot-v2 */ ?>

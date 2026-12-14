@@ -22,10 +22,3 @@ get_header();
 
 get_footer();
 
-
-
-
-
-
-
-<?php /* knot-v2 */ ?>

@@ -18,4 +18,3 @@ get_template_part('template-parts/components/viewed-section', null, [
 	'anchor'  => $block_anchor,
 ]);
 
-<?php /* knot-v2 */ ?>

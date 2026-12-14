@@ -44,6 +44,4 @@ require_once __DIR__ . '/inc/helpers/seo.php';
 require_once __DIR__ . '/inc/helpers/eyebrow.php';
 
 require_once __DIR__ . '/inc/helpers/cash.php';
-/* knot-v2 */
 
-<?php /* knot-v2 */ ?>

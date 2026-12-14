@@ -174,4 +174,4 @@ if ($comments_data) :
     </section>
 
 <?php endif; ?>
-<?php /* knot-v2 */ ?>
+

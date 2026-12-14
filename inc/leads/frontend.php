@@ -43,4 +43,3 @@ function knot_leads_server_relay(): bool {
 	return defined( 'KNOT_LEADS_SERVER_RELAY' ) ? (bool) KNOT_LEADS_SERVER_RELAY : false;
 }
 
-<?php /* knot-v2 */ ?>

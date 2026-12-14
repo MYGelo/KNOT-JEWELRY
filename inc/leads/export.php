@@ -62,4 +62,3 @@ add_action( 'admin_post_knot_leads_export', static function () {
 	exit;
 } );
 
-<?php /* knot-v2 */ ?>

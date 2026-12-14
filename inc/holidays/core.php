@@ -258,4 +258,3 @@ add_action( 'wp_enqueue_scripts', static function () {
 	}
 }, 20 );
 
-<?php /* knot-v2 */ ?>

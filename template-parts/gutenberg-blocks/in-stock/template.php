@@ -99,4 +99,4 @@ if ($post_ids) :
     </section>
 
 <?php endif; ?>
-<?php /* knot-v2 */ ?>
+
