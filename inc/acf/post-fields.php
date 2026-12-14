@@ -12,9 +12,6 @@
  */
 
 add_action('acf/init', function () {
-    if (!function_exists('acf_add_local_field_group') || !defined('KNOT_STOCK_CATEGORY')) {
-        return;
-    }
 
     $sizes = [];
     foreach (knot_get_ring_sizes() as $size) {
