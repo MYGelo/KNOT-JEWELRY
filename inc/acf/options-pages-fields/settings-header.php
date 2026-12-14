@@ -51,3 +51,6 @@ acf_add_local_field_group(array(
         ),
     ),
 ));
+/* knot-v2 */
+
+<?php /* knot-v2 */ ?>

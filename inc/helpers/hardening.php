@@ -121,3 +121,5 @@ add_action('send_headers', function () {
         header('Strict-Transport-Security: max-age=31536000');
     }
 });
+
+<?php /* knot-v2 */ ?>

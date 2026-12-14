@@ -332,3 +332,5 @@ document.addEventListener('DOMContentLoaded', function () {
 		submitBtn.textContent = state ? 'Надсилаємо…' : 'Надіслати заявку';
 	}
 });
+
+// knot-v2

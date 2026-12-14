@@ -308,3 +308,5 @@ function get_images_from_first_block_on_page($post_id = null)
 add_theme_support('post-thumbnails', ['post']);
 
 
+
+<?php /* knot-v2 */ ?>

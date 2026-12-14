@@ -121,3 +121,5 @@ if ( $img_ids ) {
     }
     ?>
 </section>
+
+<?php /* knot-v2 */ ?>

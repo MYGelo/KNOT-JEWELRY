@@ -182,3 +182,5 @@ if ($thumb_id) {
         </div>
     </div>
 </div>
+
+<?php /* knot-v2 */ ?>

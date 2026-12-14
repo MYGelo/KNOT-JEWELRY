@@ -122,3 +122,5 @@ function knot_lead_intake(): void {
 
 	wp_send_json_success( array( 'id' => $id ) );
 }
+
+<?php /* knot-v2 */ ?>

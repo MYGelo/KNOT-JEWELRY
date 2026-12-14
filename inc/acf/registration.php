@@ -28,3 +28,4 @@ function acf_blocks()
 		}
 	}
 }
+<?php /* knot-v2 */ ?>

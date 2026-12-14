@@ -124,3 +124,5 @@ $bg_mob = $thank_you['background_image_mob'] ?? '';
     </section>
 </main>
 <?php get_footer(); ?>
+
+<?php /* knot-v2 */ ?>

@@ -66,3 +66,5 @@ function knot_sanitize_stock_sizes(array $sizes): array {
 
     return $clean;
 }
+
+<?php /* knot-v2 */ ?>

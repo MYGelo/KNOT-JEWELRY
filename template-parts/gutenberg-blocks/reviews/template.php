@@ -142,3 +142,4 @@ $block_classes = 'reviews' . (!empty($block['className']) ? ' ' . $block['classN
         </div>
     </div>
 </section>
+<?php /* knot-v2 */ ?>

@@ -450,3 +450,5 @@ function knot_items_save(WP_REST_Request $request) {
         'errors' => $errors,
     ]);
 }
+
+<?php /* knot-v2 */ ?>

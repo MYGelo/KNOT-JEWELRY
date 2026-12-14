@@ -32,3 +32,5 @@ require_once __DIR__ . '/core.php';
 if ( is_admin() ) {
 	require_once __DIR__ . '/admin.php';
 }
+
+<?php /* knot-v2 */ ?>

@@ -37,3 +37,5 @@ $anchor  = $args['anchor']  ?? '';
 		</div>
 	</div>
 </section>
+
+<?php /* knot-v2 */ ?>

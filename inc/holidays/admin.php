@@ -8,7 +8,7 @@ const KNOT_HOLIDAYS_SAVE = 'knot_holidays_save';
 add_action( 'admin_menu', static function () {
 	add_menu_page(
 		'Святкове оформлення',
-		'Свята 2',
+		'Свята',
 		'manage_options',
 		'knot-holidays',
 		'knot_holidays_render_page',
@@ -171,3 +171,5 @@ add_action( 'admin_notices', static function () {
 		echo '<div class="notice notice-success is-dismissible"><p>Налаштування збережено.</p></div>';
 	}
 } );
+
+<?php /* knot-v2 */ ?>

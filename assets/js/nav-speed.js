@@ -145,3 +145,5 @@
 	// Reset on back/forward (bfcache) so the bar never stays stuck.
 	window.addEventListener('pageshow', stopProgress);
 })();
+
+// knot-v2

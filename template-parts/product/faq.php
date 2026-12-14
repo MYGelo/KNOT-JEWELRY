@@ -115,3 +115,5 @@ if (!$items) {
         </div>
     <?php endforeach; ?>
 </div>
+
+<?php /* knot-v2 */ ?>

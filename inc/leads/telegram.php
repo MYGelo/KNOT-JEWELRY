@@ -98,3 +98,5 @@ function knot_lead_telegram_text( int $id ): string {
 	// Telegram caps a message at 4096 characters.
 	return mb_substr( $text, 0, 4000 );
 }
+
+<?php /* knot-v2 */ ?>
