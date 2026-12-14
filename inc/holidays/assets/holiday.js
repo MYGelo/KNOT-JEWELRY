@@ -91,29 +91,12 @@
 		}
 	}
 
-	/* Blink rhythm chosen on the «Свята» admin page: mix (default), random, waves
-	   or pale (the waves without the saturated colours).
-	   The random numbers are kept per bulb, so a rebuild on resize does not reshuffle. */
-	var RHYTHM = cfg.rhythm || 'mix';
-	var seeds = [];
-	function blink(k) {
-		if (RHYTHM === 'waves' || RHYTHM === 'pale') return { cls: '', style: 'animation-delay:-' + ((k % 3) * 1.6).toFixed(1) + 's' };
-		var r = seeds[k] || (seeds[k] = [Math.random(), Math.random(), Math.random()]);
-		var mix = RHYTHM !== 'random';
-		var d = mix ? 4 + r[0] * 3 : 3.5 + r[0] * 3.5;
-		return {
-			cls: ' kh-p-' + (mix ? ['soft', 'twice', 'hold'][Math.floor(r[1] * 3)] : 'soft'),
-			style: 'animation-duration:' + d.toFixed(2) + 's;animation-delay:-' + (r[2] * d).toFixed(2) + 's'
-		};
-	}
-
 	/* New Year: a string of lights across the whole header, tucked under its content */
 	function garlandSvg(W) {
 		var small = W < 552;
 		var S = small ? 70 : 100, sag = small ? 22 : 30, sc = small ? .8 : 1;
-		var n = Math.ceil(W / S), cols = ['#d8b45c', '#cf8f93', '#93b2c2', '#9bb49d', '#b79ac2', '#e0c48a']; // unlit
-		var lit = RHYTHM === 'pale' ? cols : ['#f2ac00', '#e23b4e', '#1e8fd5', '#22a455', '#9a4fd0', '#f57a14']; // same order
-		var wire = '', glow = '', bulbs = '', k = 0, H = Math.round(sag / 2 + 2 + 18 * sc + 12);
+		var n = Math.ceil(W / S), cols = ['#d8b45c', '#cf8f93', '#93b2c2', '#9bb49d', '#b79ac2', '#e0c48a'];
+		var wire = '', glow = '', bulbs = '', k = 0, H = Math.round(sag / 2 + 2 + 18 * sc + 6);
 		for (var i = 0; i < n; i++) {
 			var x0 = i * S, x2 = (i + 1) * S, y0 = 2, cx = (x0 + x2) / 2, cy = 2 + sag;
 			wire += 'M' + x0 + ' ' + y0 + ' Q' + cx + ' ' + cy + ' ' + x2 + ' ' + y0;
@@ -122,16 +105,13 @@
 				var dx = 2 * u * (cx - x0) + 2 * t * (x2 - cx), dy = 2 * u * (cy - y0) + 2 * t * (y0 - cy);
 				var nn = Math.sqrt(dx * dx + dy * dy), nx = -dy / nn, ny = dx / nn;
 				if (ny < 0) { nx = -nx; ny = -ny; }
-				var ang = Math.atan2(ny, nx) * 180 / Math.PI - 90, ci = k % cols.length, c = cols[ci];
-				var b = blink(k++);
-				glow += '<circle class="kh-glow' + b.cls + '" style="' + b.style + '" cx="' + (bx + nx * 10 * sc).toFixed(1) + '" cy="' + (by + ny * 10 * sc).toFixed(1) + '" r="' + (16 * sc).toFixed(1) + '" fill="url(#kh-halo' + ci + ')"/>';
-				bulbs += '<g transform="translate(' + bx.toFixed(1) + ' ' + by.toFixed(1) + ') rotate(' + ang.toFixed(1) + ') scale(' + sc + ')" style="color:' + c + '"><use class="kh-bulb-base" href="#kh-bulb"/><use class="kh-bulb-light' + b.cls + '" style="color:' + lit[ci] + ';' + b.style + '" href="#kh-bulb"/></g>';
+				var ang = Math.atan2(ny, nx) * 180 / Math.PI - 90, c = cols[k++ % cols.length];
+				glow += '<circle class="kh-glow" style="animation-delay:-' + (k * 0.41 % 3.4).toFixed(2) + 's" cx="' + (bx + nx * 9 * sc).toFixed(1) + '" cy="' + (by + ny * 9 * sc).toFixed(1) + '" r="' + (8 * sc).toFixed(1) + '" fill="' + c + '"/>';
+				bulbs += '<g transform="translate(' + bx.toFixed(1) + ' ' + by.toFixed(1) + ') rotate(' + ang.toFixed(1) + ') scale(' + sc + ')" style="color:' + c + '"><use href="#kh-bulb"/></g>';
 			});
 		}
 		return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" fill="none" aria-hidden="true">' +
-			'<defs>' + lit.map(function (col, i) {
-				return '<radialGradient id="kh-halo' + i + '"><stop offset="0" stop-color="' + col + '"/><stop offset=".45" stop-color="' + col + '" stop-opacity=".7"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></radialGradient>';
-			}).join('') + '<g id="kh-bulb"><rect x="-2.3" y="-1" width="4.6" height="4.6" rx="1.3" fill="#b7a173"/><rect x="-2.3" y="-1" width="4.6" height="2" rx="1" fill="#cdbb90"/><path d="M-4 4 C-7.8 9.5 -5.6 16.8 0 18 C5.6 16.8 7.8 9.5 4 4Z" fill="currentColor"/><path d="M-4 4 C-7.8 9.5 -5.6 16.8 0 18 C5.6 16.8 7.8 9.5 4 4Z" fill="#000" opacity=".1" transform="translate(1 1.4)"/><ellipse cx="-1.6" cy="8.6" rx="2.1" ry="3.4" fill="#fff" opacity=".5"/><circle cx="-1.9" cy="6.6" r="1" fill="#fff" opacity=".85"/></g></defs>' +
+			'<defs><g id="kh-bulb"><rect x="-2.3" y="-1" width="4.6" height="4.6" rx="1.3" fill="#b7a173"/><rect x="-2.3" y="-1" width="4.6" height="2" rx="1" fill="#cdbb90"/><path d="M-4 4 C-7.8 9.5 -5.6 16.8 0 18 C5.6 16.8 7.8 9.5 4 4Z" fill="currentColor"/><path d="M-4 4 C-7.8 9.5 -5.6 16.8 0 18 C5.6 16.8 7.8 9.5 4 4Z" fill="#000" opacity=".1" transform="translate(1 1.4)"/><ellipse cx="-1.6" cy="8.6" rx="2.1" ry="3.4" fill="#fff" opacity=".5"/><circle cx="-1.9" cy="6.6" r="1" fill="#fff" opacity=".85"/></g></defs>' +
 			'<path d="' + wire + '" stroke="#566553" stroke-width="1.3" stroke-linecap="round"/>' + glow + bulbs + '</svg>';
 	}
 	function buildGarland() {

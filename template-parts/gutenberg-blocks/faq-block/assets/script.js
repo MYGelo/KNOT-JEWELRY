@@ -34,7 +34,7 @@
 
 			if (title) {
 				title.style.position = 'sticky';
-				title.style.top = `calc(${titleTop}px - var(--header-shift, 0px))`;
+				title.style.top = titleTop + 'px';
 			}
 
 			let prevTop = firstTop;
@@ -47,7 +47,7 @@
 					prevTop += gap;
 				}
 
-				card.style.top = `calc(${prevTop}px - var(--header-shift, 0px))`;
+				card.style.top = prevTop + 'px';
 			});
 
 		}

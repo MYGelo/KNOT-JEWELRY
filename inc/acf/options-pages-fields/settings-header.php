@@ -26,20 +26,6 @@ acf_add_local_field_group(array(
             'type'    => 'url',
             'wrapper' => array('width' => '100%'),
         ),
-        array(
-            'key'           => 'header_behavior',
-            'label'         => 'Header Behavior',
-            'name'          => 'header_behavior',
-            'type'          => 'button_group',
-            'instructions'  => 'How the header reacts to page scrolling.',
-            'choices'       => array(
-                'sticky' => 'Sticky',
-                'smart'  => 'Hide on scroll',
-            ),
-            'default_value' => 'sticky',
-            'return_format' => 'value',
-            'wrapper'       => array('width' => '100%'),
-        ),
     ),
     'location' => array(
         array(
