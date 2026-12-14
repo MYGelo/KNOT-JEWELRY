@@ -66,6 +66,17 @@ function knot_garland_rhythms(): array {
 	);
 }
 
+/** Snow particle shapes for the New Year decoration. */
+function knot_snow_styles(): array {
+	return array(
+		'dots'       => 'Класичні точки',
+		'stars'      => 'Зірочки',
+		'snowflakes' => 'Сніжинки (SVG)',
+		'mix'        => 'Мікс (усі разом)',
+	);
+}
+
+
 function knot_holiday_period_days( string $value ): int {
 	$periods = knot_holiday_periods();
 
@@ -102,6 +113,11 @@ function knot_holiday_get_settings(): array {
 	$rhythm = $saved['new_year']['rhythm'] ?? 'mix';
 
 	$out['new_year']['rhythm'] = isset( knot_garland_rhythms()[ $rhythm ] ) ? $rhythm : 'mix';
+
+	$snow_style = $saved['new_year']['snow_style'] ?? 'dots';
+	$out['new_year']['snow_style'] = isset( knot_snow_styles()[ $snow_style ] ) ? $snow_style : 'dots';
+
+	$out['new_year']['snow_cursor'] = ! empty( $saved['new_year']['snow_cursor'] ) ? '1' : '';
 
 	return $out;
 }
@@ -194,7 +210,9 @@ function knot_active_holiday(): array {
 			$banner = $settings[ $slug ]['banner'];
 			$cache  = array_merge( array( 'slug' => $slug ), $def, array(
 				'banner' => '' !== trim( $banner ) ? $banner : $def['greeting'],
-				'rhythm' => $settings[ $slug ]['rhythm'] ?? '',
+				'rhythm'     => $settings[ $slug ]['rhythm'] ?? '',
+				'snow_style' => $settings[ $slug ]['snow_style'] ?? 'dots',
+				'snow_cursor' => $settings[ $slug ]['snow_cursor'] ?? '',
 			) );
 
 			return $cache;
@@ -248,7 +266,9 @@ add_action( 'wp_enqueue_scripts', static function () {
 		wp_localize_script( 'knot-holiday', 'knotHoliday', array(
 			'slug'   => $slug,
 			'banner' => $holiday['banner'],
-			'rhythm' => $holiday['rhythm'],
+			'rhythm'    => $holiday['rhythm'],
+				'snowStyle' => $holiday['snow_style'] ?? 'dots',
+				'snowCursor'=> $holiday['snow_cursor'] ?? '',
 		) );
 	}
 

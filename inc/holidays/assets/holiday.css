@@ -46,7 +46,8 @@ body.holiday-march8 {
 }
 
 /* ---- particle layer (never catches clicks) ---- */
-#kh-fx {
+#kh-fx,
+#kh-cursor-fx {
 	position: fixed;
 	inset: 0;
 	width: 100%;
