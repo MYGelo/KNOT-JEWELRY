@@ -290,3 +290,29 @@ body.kh-anim-paused .kh-glow { animation: none; opacity: .22; }
 @media (prefers-reduced-motion: reduce) {
 	.kh-glow { animation: none; opacity: .22; }
 }
+
+/* ---- Header "Hide on scroll": the decoration stays on screen ---------------- */
+/* Cobweb and bouquet live inside the header, so they move down by the same
+   height (and in the same time) the header moves up: visually they stay put. */
+.header--smart .kh-orn,
+.header--smart .kh-orn-bq { transition: translate .3s ease; }
+body.header-hidden .header--smart .kh-orn,
+body.header-hidden .header--smart .kh-orn-bq { translate: 0 var(--header-height, 0px); }
+
+/* The garland lives on <body> just under the header: it rises to the top edge. */
+.header--smart ~ .kh-garland { transition: translate .3s ease; }
+body.header-hidden .kh-garland { translate: 0 calc(-1 * var(--header-height, 0px)); }
+/* keep sticky panels below the string of lights */
+body.header-hidden.holiday-new_year { --header-offset: 20px; }
+
+/* desktop admin bar pushes the header down by 32px, the garland has to follow */
+@media (min-width: 783px) {
+	body.admin-bar .kh-garland { margin-top: 32px; }
+	body.admin-bar.header-hidden.holiday-new_year { --header-offset: 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.header--smart .kh-orn,
+	.header--smart .kh-orn-bq,
+	.header--smart ~ .kh-garland { transition: none; }
+}
