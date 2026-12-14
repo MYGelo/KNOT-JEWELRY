@@ -110,4 +110,3 @@ $bg_mob = $page_404['background_image_mob'] ?? '';
     </main>
 
 <?php get_footer(); ?>
-

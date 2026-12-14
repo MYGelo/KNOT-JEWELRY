@@ -257,4 +257,3 @@ add_action( 'wp_enqueue_scripts', static function () {
 		wp_enqueue_script( 'knot-holiday-' . $slug, $uri . $slug . '.js', array( 'knot-holiday' ), filemtime( $slug_js ), true );
 	}
 }, 20 );
-

@@ -14,4 +14,3 @@ function knot_eyebrow($text): void {
 		. wp_kses_post($text)
 		. '<span class="eyebrow__rule"></span></div>';
 }
-

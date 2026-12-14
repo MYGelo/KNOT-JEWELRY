@@ -144,4 +144,3 @@
         <button class="btn-buy main-btn third" data-action="togglePopup" data-target="#example_popup">Придбати зараз</button>
     </div>
 </div>
-

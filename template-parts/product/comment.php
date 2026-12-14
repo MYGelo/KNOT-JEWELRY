@@ -93,4 +93,3 @@ $comments_count = (int) get_comments_number();
         </div>
     </div>
 </section>
-

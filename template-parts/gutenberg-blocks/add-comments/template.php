@@ -174,4 +174,3 @@ if ($comments_data) :
     </section>
 
 <?php endif; ?>
-

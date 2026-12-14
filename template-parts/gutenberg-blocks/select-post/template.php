@@ -76,4 +76,3 @@ if (!empty($block['className'])) $block_classes .= ' ' . $block['className'];
         <?php endif; ?>
     </div>
 </section>
-

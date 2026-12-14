@@ -477,4 +477,3 @@ add_action( 'admin_post_knot_lead_resend', static function () {
 	) );
 	exit;
 } );
-

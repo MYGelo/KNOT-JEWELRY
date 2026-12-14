@@ -84,4 +84,3 @@ $authors_title = $authors_page ? get_the_title($authors_page) : 'Authors';
         </ul>
     </div>
 </div>
-

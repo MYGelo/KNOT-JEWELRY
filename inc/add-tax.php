@@ -140,4 +140,3 @@ function knot_normalize_product_terms(): void {
 
     update_option('knot_terms_slug_version', '4');
 }
-

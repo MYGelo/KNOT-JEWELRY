@@ -127,4 +127,3 @@ if ($thumb_ids) {
         </div>
     </div>
 </section>
-

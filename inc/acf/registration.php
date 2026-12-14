@@ -28,4 +28,3 @@ function acf_blocks()
 		}
 	}
 }
-

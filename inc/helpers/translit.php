@@ -72,4 +72,3 @@ function knot_sanitize_file_name_translit($filename) {
 }
 
 add_filter('sanitize_file_name', 'knot_sanitize_file_name_translit', 9);
-

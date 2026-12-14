@@ -61,4 +61,3 @@ add_action( 'admin_post_knot_leads_export', static function () {
 	fclose( $out );
 	exit;
 } );
-

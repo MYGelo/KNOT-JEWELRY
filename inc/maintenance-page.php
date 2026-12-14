@@ -51,4 +51,3 @@ function maintenance_redirect()
 if (get_field('maintenance_mode', 'option')) {
 	add_action('template_redirect', 'maintenance_redirect');
 }
-

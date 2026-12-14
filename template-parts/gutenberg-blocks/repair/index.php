@@ -60,4 +60,3 @@ if ( function_exists( 'acf_register_block_type' ) ) {
 		}
 	} );
 }
-

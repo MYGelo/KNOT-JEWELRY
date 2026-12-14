@@ -17,4 +17,3 @@ get_template_part('template-parts/components/viewed-section', null, [
 	'extra'   => $extra,
 	'anchor'  => $block_anchor,
 ]);
-

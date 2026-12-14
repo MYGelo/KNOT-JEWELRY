@@ -150,4 +150,3 @@ $privacy_url = knot_get_privacy_policy_url();
         </div>
     </div>
 </div>
-
