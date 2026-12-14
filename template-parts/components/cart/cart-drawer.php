@@ -63,7 +63,7 @@ $step2_btn  = $form_opt['step2_button'] ?? '← Назад';
                 <?= wp_kses_post($step1_btn); ?>
             </button>
 
-            <?php knot_form_ig_fallback(); ?>
+            <?php if (function_exists('knot_form_ig_fallback')) { knot_form_ig_fallback(); } ?>
         </div>
 
         <!-- STEP: contact form -->
