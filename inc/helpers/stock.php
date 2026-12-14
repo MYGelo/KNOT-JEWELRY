@@ -9,9 +9,9 @@
  * old values are re-entered by hand rather than parsed.
  */
 
-define( 'KNOT_STOCK_CATEGORY', 'in-stock' );
-define( 'KNOT_STOCK_SIZES_META', 'stock_sizes' );
-define( 'KNOT_STOCK_HAS_SIZES_META', 'has_sizes' );
+const KNOT_STOCK_CATEGORY    = 'in-stock';
+const KNOT_STOCK_SIZES_META  = 'stock_sizes';
+const KNOT_STOCK_HAS_SIZES_META = 'has_sizes';
 
 function knot_stock_label(): string {
     return 'В наявності';
