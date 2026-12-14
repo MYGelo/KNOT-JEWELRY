@@ -17,7 +17,7 @@
 
 <?php // swiper.css is now enqueued normally (and only on pages with a slider),
       // see inc/enqueue-scripts.php — loading it async here caused the sliders
-      // to flash as a vertical stack before the stylesheet applied. ?>
+      // to flash as a vertical stack before the stylesheet  applied. ?>
 
 <?php // Without the guard an empty field renders href="" and the browser
       // downloads the current page as if it were an image.
