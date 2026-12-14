@@ -97,6 +97,19 @@ function knot_holidays_render_page(): void {
 									placeholder="<?php echo esc_attr( $def['greeting'] ); ?>">
 							</p>
 							<p class="description">Порожнє поле — буде використано типовий текст.</p>
+							<?php if ( 'new_year' === $slug ) : ?>
+								<p>
+									<label>Ритм гірлянди
+										<select name="holidays[<?php echo esc_attr( $slug ); ?>][rhythm]">
+											<?php foreach ( knot_garland_rhythms() as $value => $label ) : ?>
+												<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $settings[ $slug ]['rhythm'], $value ); ?>>
+													<?php echo esc_html( $label ); ?>
+												</option>
+											<?php endforeach; ?>
+										</select>
+									</label>
+								</p>
+							<?php endif; ?>
 						</td>
 					</tr>
 				<?php endforeach; ?>
@@ -139,6 +152,10 @@ add_action( 'admin_post_' . KNOT_HOLIDAYS_SAVE, static function () {
 			'banner' => mb_substr( $banner, 0, 120 ),
 		);
 	}
+
+	$rhythm = sanitize_key( $input['new_year']['rhythm'] ?? 'mix' );
+
+	$out['new_year']['rhythm'] = isset( knot_garland_rhythms()[ $rhythm ] ) ? $rhythm : 'mix';
 
 	update_option( KNOT_HOLIDAYS_OPTION, $out );
 
