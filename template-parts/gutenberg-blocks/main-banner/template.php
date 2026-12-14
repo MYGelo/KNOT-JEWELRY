@@ -179,4 +179,3 @@ if (!empty($block['className'])) {
     </div>
 </section>
 
-<?php /* knot-v2 */ ?>

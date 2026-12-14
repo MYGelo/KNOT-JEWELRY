@@ -83,4 +83,4 @@ if (!empty($sections)) : ?>
         </div>
     </section>
 <?php endif; ?>
-<?php /* knot-v2 */ ?>
+

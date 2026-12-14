@@ -146,4 +146,3 @@
 	window.addEventListener('pageshow', stopProgress);
 })();
 
-// knot-v2

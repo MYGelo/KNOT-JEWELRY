@@ -143,4 +143,3 @@ add_action( 'knot_leads_purge', static function () {
 	}
 } );
 
-<?php /* knot-v2 */ ?>

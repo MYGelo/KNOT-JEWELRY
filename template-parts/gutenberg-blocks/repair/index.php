@@ -61,4 +61,3 @@ if ( function_exists( 'acf_register_block_type' ) ) {
 	} );
 }
 
-<?php /* knot-v2 */ ?>

@@ -167,4 +167,3 @@ function knot_form_ig_fallback(): void {
     <?php
 }
 
-<?php /* knot-v2 */ ?>

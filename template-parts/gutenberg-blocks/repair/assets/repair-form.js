@@ -333,4 +333,3 @@ document.addEventListener('DOMContentLoaded', function () {
 	}
 });
 
-// knot-v2

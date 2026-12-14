@@ -15,4 +15,3 @@ function knot_eyebrow($text): void {
 		. '<span class="eyebrow__rule"></span></div>';
 }
 
-<?php /* knot-v2 */ ?>

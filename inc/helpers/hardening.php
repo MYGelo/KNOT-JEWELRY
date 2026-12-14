@@ -122,4 +122,3 @@ add_action('send_headers', function () {
     }
 });
 
-<?php /* knot-v2 */ ?>

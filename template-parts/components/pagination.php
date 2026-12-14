@@ -92,4 +92,4 @@ if ($total_pages <= $dots_threshold) {
 }
 
 echo '</div>';
-<?php /* knot-v2 */ ?>
+

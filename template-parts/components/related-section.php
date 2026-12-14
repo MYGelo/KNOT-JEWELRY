@@ -128,4 +128,3 @@ if ($thumb_ids) {
     </div>
 </section>
 
-<?php /* knot-v2 */ ?>

@@ -99,4 +99,3 @@ function knot_lead_telegram_text( int $id ): string {
 	return mb_substr( $text, 0, 4000 );
 }
 
-<?php /* knot-v2 */ ?>

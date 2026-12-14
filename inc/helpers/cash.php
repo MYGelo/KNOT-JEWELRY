@@ -151,4 +151,4 @@ function clear_cached_terms($term_id, $tt_id = 0, $taxonomy = '') {
 add_action('created_term', 'clear_cached_terms', 10, 3);
 add_action('edited_term', 'clear_cached_terms', 10, 3);
 add_action('delete_term', 'clear_cached_terms', 10, 3);
-<?php /* knot-v2 */ ?>
+
