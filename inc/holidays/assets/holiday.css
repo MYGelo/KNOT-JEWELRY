@@ -276,19 +276,48 @@ body.overflow .kh-garland { opacity: 0; }
    through behind the text. */
 body.holiday-new_year .breadcrumbs { position: relative; z-index: 6; }
 
-/* very soft, slow twinkle of the garland bulbs' glow (staggered per bulb) */
+/* twinkle: a dim muted bulb is always there, its saturated copy and the halo light up
+   over it (colours, rhythm and delays are set in holiday.js) */
 @keyframes kh-glow-pulse {
-	0%, 100% { opacity: .12; }
-	50%      { opacity: .34; }
+	0%, 45%, 100% { opacity: 0; }
+	15%, 30%      { opacity: 1; }
+}
+@keyframes kh-bulb-pulse {
+	0%, 45%, 100% { opacity: 0; }
+	15%, 30%      { opacity: 1; }
 }
 .kh-glow {
-	opacity: .2;
-	animation: kh-glow-pulse 3.4s ease-in-out infinite;
+	opacity: 0;
+	animation: kh-glow-pulse 4.8s ease-in-out infinite;
 	will-change: opacity;
 }
-body.kh-anim-paused .kh-glow { animation: none; opacity: .22; }
+.kh-bulb-base { opacity: .45; }
+.kh-bulb-light { opacity: 0; animation: kh-bulb-pulse 4.8s ease-in-out infinite; }
+/* per-bulb characters of the "mix" and "random" rhythms; they must stay above the
+   "animation off" rules below, which override them */
+.kh-p-soft  { animation-name: kh-soft; }
+.kh-p-twice { animation-name: kh-twice; }
+.kh-p-hold  { animation-name: kh-hold; }
+@keyframes kh-soft {
+	0%, 55%, 100% { opacity: 0; }
+	25%, 35%      { opacity: 1; }
+}
+@keyframes kh-twice {
+	0%, 22%, 48%, 100% { opacity: 0; }
+	11%, 34%, 38%      { opacity: 1; }
+}
+@keyframes kh-hold {
+	0%, 100% { opacity: 0; }
+	20%, 70% { opacity: 1; }
+}
+/* animation switched off (holiday button or system setting): a calm steady light */
+body.kh-anim-paused .kh-glow { animation: none; opacity: .4; }
+body.kh-anim-paused .kh-bulb-light { animation: none; }
+body.kh-anim-paused .kh-bulb-base { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-	.kh-glow { animation: none; opacity: .22; }
+	.kh-glow { animation: none; opacity: .4; }
+	.kh-bulb-light { animation: none; }
+	.kh-bulb-base { opacity: 1; }
 }
 
 /* ---- Header "Hide on scroll": the decoration stays on screen ---------------- */
