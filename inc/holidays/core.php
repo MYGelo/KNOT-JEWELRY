@@ -56,6 +56,16 @@ function knot_holiday_periods(): array {
 	);
 }
 
+/** Blink rhythms of the New Year garland; the first one is the default. */
+function knot_garland_rhythms(): array {
+	return array(
+		'mix'    => 'Живе мерехтіння (три характери)',
+		'random' => 'Свій ритм у кожної лампочки',
+		'waves'  => 'Три хвилі, яскраві кольори',
+		'pale'   => 'Три хвилі, бліді кольори',
+	);
+}
+
 function knot_holiday_period_days( string $value ): int {
 	$periods = knot_holiday_periods();
 
@@ -88,6 +98,10 @@ function knot_holiday_get_settings(): array {
 			'banner' => (string) ( $saved[ $slug ]['banner'] ?? '' ),
 		);
 	}
+
+	$rhythm = $saved['new_year']['rhythm'] ?? 'mix';
+
+	$out['new_year']['rhythm'] = isset( knot_garland_rhythms()[ $rhythm ] ) ? $rhythm : 'mix';
 
 	return $out;
 }
@@ -180,6 +194,7 @@ function knot_active_holiday(): array {
 			$banner = $settings[ $slug ]['banner'];
 			$cache  = array_merge( array( 'slug' => $slug ), $def, array(
 				'banner' => '' !== trim( $banner ) ? $banner : $def['greeting'],
+				'rhythm' => $settings[ $slug ]['rhythm'] ?? '',
 			) );
 
 			return $cache;
@@ -233,6 +248,7 @@ add_action( 'wp_enqueue_scripts', static function () {
 		wp_localize_script( 'knot-holiday', 'knotHoliday', array(
 			'slug'   => $slug,
 			'banner' => $holiday['banner'],
+			'rhythm' => $holiday['rhythm'],
 		) );
 	}
 

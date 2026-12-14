@@ -237,8 +237,13 @@
     &.sticky-item {
         .all-posts__title-wrapper {
             position: sticky;
-            top: 70px;
+            top: var(--header-offset, 70px);
+            transition: top .3s ease;
             z-index: 2;
+            
+            &:hover,&:focus,&:active,&:focus-visible {
+                z-index: 9;
+            }
 
             .all-posts__search-wrap,
             .all-posts__filter {
