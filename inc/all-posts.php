@@ -625,3 +625,5 @@ function site_search_suggest(WP_REST_Request $request) {
 
 // config.php
 // define('DISABLE_FILTER_CACHE', true);
+
+<?php /* knot-v2 */ ?>

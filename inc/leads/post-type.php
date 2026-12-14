@@ -142,3 +142,5 @@ add_action( 'knot_leads_purge', static function () {
 		wp_delete_post( $id, true );
 	}
 } );
+
+<?php /* knot-v2 */ ?>

@@ -323,3 +323,5 @@ function knot_is_seo_bot_request(): bool {
         $uri
     );
 }
+
+<?php /* knot-v2 */ ?>

@@ -10,3 +10,5 @@ function knot_header_behavior(): string {
 
 	return 'smart' === $value ? 'smart' : 'sticky';
 }
+
+<?php /* knot-v2 */ ?>

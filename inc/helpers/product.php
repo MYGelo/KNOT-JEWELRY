@@ -36,3 +36,4 @@ function get_product_meta($post_id): array {
         'product_note_custom' => get_field('product_note_custom', $post_id),
     ];
 }
+<?php /* knot-v2 */ ?>

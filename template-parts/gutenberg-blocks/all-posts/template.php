@@ -172,3 +172,4 @@ $active_types     = array_flip($catalog['product_type']);
         </div>
     </div>
 </section>
+<?php /* knot-v2 */ ?>

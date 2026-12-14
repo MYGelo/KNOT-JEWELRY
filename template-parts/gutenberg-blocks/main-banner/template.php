@@ -178,3 +178,5 @@ if (!empty($block['className'])) {
         <?php endif; ?>
     </div>
 </section>
+
+<?php /* knot-v2 */ ?>
