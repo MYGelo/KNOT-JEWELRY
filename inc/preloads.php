@@ -31,7 +31,7 @@ if ($logo_preload): ?>
 <?php endif; ?>
 
 <!-- Resources for first block at the page -->
-<?php if (function_exists('get_first_block_name_on_page')):
+<?php
 $blockToPreload = get_first_block_name_on_page();
 $blockStylesPath = '/template-parts/gutenberg-blocks/' . $blockToPreload . '/assets/style.css';
 if (file_exists(get_template_directory() . $blockStylesPath)):
@@ -44,9 +44,9 @@ if (file_exists(get_template_directory() . $blockStylesPath)):
 		as="style"
 		onload="this.rel=`stylesheet`"
 	>
-<?php endif; endif; ?>
+<?php endif; ?>
 
-<?php if (function_exists('get_images_from_first_block_on_page')):
+<?php
 $imagesToPreload = get_images_from_first_block_on_page();
 if (!empty($imagesToPreload)):
 	foreach ($imagesToPreload as $item): ?>
@@ -57,7 +57,7 @@ if (!empty($imagesToPreload)):
             fetchpriority="high"
 		>
 	<?php endforeach;
-endif; endif; ?>
+endif; ?>
 
 <!-- Scripts -->
 <?php $ver = filemtime(get_template_directory() . '/assets/js/main.js'); ?>
