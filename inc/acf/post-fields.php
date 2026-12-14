@@ -32,7 +32,7 @@ add_action('acf/init', function () {
         'title'    => 'Розміри',
         'location' => [[
             ['param' => 'post_type', 'operator' => '==', 'value' => 'post'],
-            ['param' => 'post_category', 'operator' => '==', 'value' => 'category:' . KNOT_STOCK_CATEGORY],
+            ['param' => 'post_category', 'operator' => '==', 'value' => 'category:' . (defined('KNOT_STOCK_CATEGORY') ? KNOT_STOCK_CATEGORY : 'in-stock')],
         ]],
         // Sits with the other meta boxes, above the old groups, rather than in
         // the sidebar where it is easy to miss.
