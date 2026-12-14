@@ -110,6 +110,26 @@ function knot_holidays_render_page(): void {
 									</label>
 								</p>
 							<?php endif; ?>
+							<?php if ( 'new_year' === $slug ) : ?>
+								<p>
+									<label>Стиль снігу
+										<select name="holidays[<?php echo esc_attr( $slug ); ?>][snow_style]">
+											<?php foreach ( knot_snow_styles() as $value => $label ) : ?>
+												<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $settings[ $slug ]['snow_style'] ?? 'dots', $value ); ?>>
+													<?php echo esc_html( $label ); ?>
+												</option>
+											<?php endforeach; ?>
+										</select>
+									</label>
+								</p>
+								<p>
+									<label>
+										<input type="checkbox" name="holidays[<?php echo esc_attr( $slug ); ?>][snow_cursor]" value="1"
+											<?php checked( ! empty( $settings[ $slug ]['snow_cursor'] ) ); ?>>
+										Сніжинки за курсором
+									</label>
+								</p>
+							<?php endif; ?>
 						</td>
 					</tr>
 				<?php endforeach; ?>
@@ -156,6 +176,11 @@ add_action( 'admin_post_' . KNOT_HOLIDAYS_SAVE, static function () {
 	$rhythm = sanitize_key( $input['new_year']['rhythm'] ?? 'mix' );
 
 	$out['new_year']['rhythm'] = isset( knot_garland_rhythms()[ $rhythm ] ) ? $rhythm : 'mix';
+
+	$snow_style = sanitize_key( $input['new_year']['snow_style'] ?? 'dots' );
+	$out['new_year']['snow_style'] = isset( knot_snow_styles()[ $snow_style ] ) ? $snow_style : 'dots';
+
+	$out['new_year']['snow_cursor'] = ! empty( $input['new_year']['snow_cursor'] ) ? '1' : '';
 
 	update_option( KNOT_HOLIDAYS_OPTION, $out );
 
