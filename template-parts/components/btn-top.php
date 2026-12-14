@@ -28,4 +28,3 @@ if (is_singular('blog')) {
 <button type="button" class="scroll-top-btn" aria-label="<?= esc_attr__('Вгору', 'knot') ?>">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
-

@@ -132,4 +132,3 @@ $logo = get_field( 'header_logo', 'option' );
     </header>
 
 <?php //get_template_part('template-parts/components/header/cart-popup'); ?>
-

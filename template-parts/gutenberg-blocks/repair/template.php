@@ -121,4 +121,3 @@ if ( $img_ids ) {
     }
     ?>
 </section>
-

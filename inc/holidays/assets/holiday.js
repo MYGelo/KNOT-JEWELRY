@@ -353,4 +353,3 @@
 		return { start: startField, stop: stopField };
 	}
 })();
-

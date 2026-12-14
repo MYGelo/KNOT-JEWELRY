@@ -115,4 +115,3 @@ if (!$items) {
         </div>
     <?php endforeach; ?>
 </div>
-

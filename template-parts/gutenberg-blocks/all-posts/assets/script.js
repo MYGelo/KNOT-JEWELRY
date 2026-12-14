@@ -634,4 +634,3 @@ document.addEventListener('DOMContentLoaded', () => {
     loader?.classList.remove('active');
 
 });
-

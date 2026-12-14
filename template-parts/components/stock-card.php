@@ -182,4 +182,3 @@ if ($thumb_id) {
         </div>
     </div>
 </div>
-

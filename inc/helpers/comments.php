@@ -251,4 +251,3 @@ function render_comment_html($comment) {
 
     return ob_get_clean();
 }
-

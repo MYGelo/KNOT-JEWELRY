@@ -139,4 +139,3 @@ $step2_btn  = $form_opt['step2_button'] ?? '← Назад';
 
     </aside>
 </div>
-

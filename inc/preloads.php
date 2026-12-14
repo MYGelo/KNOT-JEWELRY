@@ -85,4 +85,3 @@ if (function_exists('knot_page_needs_swiper') && knot_page_needs_swiper()):
 	type="font/woff2"
 	crossorigin
 >
-

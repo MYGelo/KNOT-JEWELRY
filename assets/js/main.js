@@ -401,4 +401,3 @@
 		animatedElements.forEach(el => observer.observe(el));
 	})
 })()
-

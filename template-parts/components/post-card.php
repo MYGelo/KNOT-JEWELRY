@@ -80,4 +80,3 @@ $price_meta = get_post_meta(get_the_ID(), 'price', true);
     </div>
 
 </div>
-

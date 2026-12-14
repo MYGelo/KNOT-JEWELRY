@@ -17,4 +17,3 @@ $spinner    = get_field('loader_spinner_enabled', 'option');
 
     </div>
 </div>
-

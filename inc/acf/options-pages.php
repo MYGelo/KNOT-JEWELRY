@@ -37,4 +37,3 @@ if (function_exists('acf_add_options_page')) {
 		'parent_slug' => $site_globals['menu_slug'],
 	));
 }
-

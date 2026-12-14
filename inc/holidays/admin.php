@@ -171,4 +171,3 @@ add_action( 'admin_notices', static function () {
 		echo '<div class="notice notice-success is-dismissible"><p>Налаштування збережено.</p></div>';
 	}
 } );
-

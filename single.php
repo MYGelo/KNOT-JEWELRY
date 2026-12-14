@@ -49,4 +49,3 @@ endif;
 get_footer(); ?>
 
 <?php get_template_part('template-parts/popups/example-popup'); ?>
-

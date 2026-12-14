@@ -42,4 +42,3 @@ add_filter( 'knot_form_frontend_config', static function ( array $config, string
 function knot_leads_server_relay(): bool {
 	return defined( 'KNOT_LEADS_SERVER_RELAY' ) ? (bool) KNOT_LEADS_SERVER_RELAY : false;
 }
-
