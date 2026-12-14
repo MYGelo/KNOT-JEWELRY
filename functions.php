@@ -17,8 +17,6 @@ require_once __DIR__ . '/inc/holidays/holidays.php';
 
 require_once __DIR__ . '/inc/helpers/stock.php';
 
-require_once __DIR__ . '/inc/helpers/header.php';
-
 require_once __DIR__ . '/inc/acf/acf.php';
 
 require_once __DIR__ . '/inc/enqueue-scripts.php';
